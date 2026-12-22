@@ -511,3 +511,47 @@ li.good .mu-num b, b.good { color: var(--good); } li.bad .mu-num b, b.bad { colo
 .as-groups label { display: flex; gap: 8px; align-items: center; }
 .as-groups input { accent-color: var(--brass); width: 18px; height: 18px; flex: none; }
 .ev.muted { opacity: .5; }
+
+/* Holiday Broker */
+.panel.broker { border-color: color-mix(in srgb, #d94f4f 55%, var(--line)); background: linear-gradient(180deg, color-mix(in srgb, #d94f4f 9%, var(--panel)), var(--panel) 140px); }
+.panel.broker h2 { color: #e8a0a0; }
+.broker-when { margin: 0; }
+.broker-rules { margin: 8px 0 0; padding-left: 18px; display: grid; gap: 4px; font-size: 14px; }
+.broker-items { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 6px; }
+.broker-items li { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 10px; align-items: center; background: var(--raise); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; }
+.broker-items li[data-item] { cursor: help; }
+.broker-items img, .broker-items .noimg { width: 36px; height: 36px; object-fit: contain; border-radius: 6px; background: var(--bg); }
+.broker-items b { display: block; font-size: 14px; }
+.broker-items small { display: block; color: var(--muted); font-size: 12px; line-height: 1.35; }
+.ev.k-event { border-left-color: #d94f4f; }
+
+/* New-update banner */
+.update-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; padding: 10px max(16px, env(safe-area-inset-right, 0px)) 10px max(16px, env(safe-area-inset-left, 0px)); background: color-mix(in srgb, var(--brass) 16%, var(--panel)); border-bottom: 1px solid color-mix(in srgb, var(--brass) 45%, var(--line)); font-size: 14px; }
+.update-bar .btn { text-decoration: none; font-size: 13px; padding: 5px 10px; }
+.ub-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--brass); box-shadow: 0 0 0 4px color-mix(in srgb, var(--brass) 25%, transparent); flex: none; }
+.ub-x { margin-left: auto; background: none; border: 0; color: var(--muted); font-size: 20px; line-height: 1; padding: 0 4px; }
+.pages a.has-new::after { content: ""; display: inline-block; width: 7px; height: 7px; margin-left: 5px; border-radius: 50%; background: var(--brass); vertical-align: top; }
+.page-build:has(.update-bar) main { /* banner takes a row of the full-height layout */ }
+
+/* Patch notes page */
+#pl-search { width: 100%; margin-bottom: 4px; }
+.patch-list { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 4px; }
+.pl-item { display: grid; gap: 2px; width: 100%; text-align: left; padding: 10px 12px; background: var(--raise); border: 1px solid var(--line); border-left: 4px solid var(--line); border-radius: 8px; color: var(--fg); }
+.pl-item:hover { border-color: var(--brass); }
+.pl-item.on { border-left-color: var(--brass); background: color-mix(in srgb, var(--brass) 10%, var(--raise)); }
+.pl-item b { font-weight: 700; }
+.pl-item span { color: var(--muted); font-size: 12px; }
+.pl-item em.new { font-style: normal; background: var(--brass); color: var(--brass-ink); border-radius: 4px; padding: 0 5px; margin-left: 4px; font-weight: 700; }
+.pv-head { display: grid; gap: 6px; justify-items: start; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.pv-head h2 { margin: 0; font-size: 26px; }
+.pv-head .meta { margin: 0; }
+.pv-head .btn { text-decoration: none; font-size: 13px; }
+.pv-body { max-width: 72ch; line-height: 1.6; overflow-wrap: anywhere; }
+.pv-body h1, .pv-body h2, .pv-body h3, .pv-body h4 { font: 800 18px/1.2 var(--display); text-transform: uppercase; letter-spacing: .06em; color: var(--brass); margin: 20px 0 6px; }
+.pv-body ul, .pv-body ol { padding-left: 20px; }
+.pv-body li { margin: 2px 0; }
+.pv-body img { max-width: 100%; height: auto; border-radius: 8px; }
+.pv-body a { color: var(--brass); }
+.pv-body table { border-collapse: collapse; display: block; overflow-x: auto; }
+.pv-body td, .pv-body th { border: 1px solid var(--line); padding: 4px 8px; }
+.pv-body mark { background: color-mix(in srgb, var(--brass) 45%, transparent); color: var(--fg); border-radius: 3px; padding: 0 2px; }

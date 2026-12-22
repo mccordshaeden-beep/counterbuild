@@ -1,6 +1,7 @@
 import { TAGS } from './rules.js';
 import { loadAssets as loadShared } from './assets.js';
 import { initItemTips } from './itemtip.js';
+import { brokerLive } from './events.js';
 import { buildsFor, walkBuild, missingCounters } from './mybuilds.js';
 import { initTimer, clock, fmt as fmtClock } from './timer.js';
 import { computeBuild, threatProfile, defaultTags, parseSteam, teamKey } from './engine.js';
@@ -68,8 +69,30 @@ async function cached(key, hours, loader) {
 }
 
 async function loadAssets() {
-  const { heroes, heroById, items } = await loadShared();
-  state.heroes = heroes; state.heroById = heroById; state.items = items;
+  const { heroes, heroById, items, eventItems } = await loadShared();
+  state.heroes = heroes; state.heroById = heroById; state.items = items; state.eventItems = eventItems || new Map();
+  renderBroker();
+}
+
+// Holiday Broker panel: shows only while the event runs
+function renderBroker() {
+  const ev = brokerLive();
+  const el = $('broker');
+  if (!el) return;
+  el.hidden = !ev;
+  if (!ev) return;
+  const byName = new Map([...(state.eventItems || new Map()).values()].map((it) => [it.name.toLowerCase(), it]));
+  const until = new Date(Date.parse(ev.to) - 1).toLocaleDateString(undefined, { month: 'long', day: 'numeric' });
+  $('broker-body').innerHTML = `
+    <p class="broker-when">Live now until ${esc(until)}. Items unlock at <b>7:00</b>, <b>14:00</b>, <b>21:00</b> and <b>28:00</b>; the match timer tells you when.</p>
+    <ul class="broker-rules">${ev.rules.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>
+    <h3 class="me-sub">Broker items <small>early info, check the booth in game</small></h3>
+    <ul class="broker-items">${ev.items.map((i) => { const it = byName.get(i.name.toLowerCase()); return `<li ${it ? `data-item="${it.id}" tabindex="0"` : ''}>
+      ${it?.img ? `<img src="${esc(it.img)}" alt="" loading="lazy">` : '<span class="noimg" aria-hidden="true"></span>'}
+      <span><b>${esc(i.name)}</b>${i.what ? `<small>${esc(i.what)}</small>` : (it?.info?.desc ? `<small>${esc(it.info.desc)}</small>` : '')}</span></li>`; }).join('')}</ul>
+    <h3 class="me-sub">Tips</h3>
+    <ul class="broker-rules">${ev.tips.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>
+    <p class="hint">Broker items aren't in your build or the suggestions, since they're free and use their own slots. Source: <a href="${esc(ev.source)}" target="_blank" rel="noopener">unDeadlock</a>.</p>`;
 }
 
 // Unranked games have no rank badge, so a rank filter would silently drop all of them.
@@ -422,7 +445,7 @@ async function boot() {
 
 // ---------- hover card ----------
 initItemTips({
-  getItem: (id) => state.items.get(id),
+  getItem: (id) => state.items.get(id) || state.eventItems?.get(id),
   extra: (it) => {
     const s = state.stats.get(`${state.me}|${filterKey()}`)?.find?.((r) => Number(r.item_id) === it.id);
     const m = s ? Number(s.matches ?? (Number(s.wins) + Number(s.losses))) : 0;

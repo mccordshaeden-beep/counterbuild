@@ -1,5 +1,6 @@
 // Match timer: follows the in-game clock from when you press Start. It never reads the game.
 import { EVENTS, TAP_TIMERS, PHASES, PATCH_NOTE, ALERT_GROUPS } from './timers.js';
+import { brokerLive } from './events.js';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -55,6 +56,10 @@ export function occurrences(now, tapState = taps) {
     if (e.every) for (let t = e.first; t <= UNTIL; t += e.every) times.push(t);
     for (const t of times) out.push({ key: `${e.id}@${t}`, name: e.name, kind: e.kind, group: e.group, at: t, tip: e.tip });
   }
+  // Holiday Broker: a new tier of free items opens at set times, only while the event runs.
+  const broker = brokerLive();
+  if (broker) broker.unlocks.forEach((t, i) => out.push({ key: `broker@${t}`, name: `Broker tier ${i + 1} items`, kind: 'event', group: 'broker', at: t,
+    tip: 'Free holiday item. Pick one for this tier at the Broker; it goes in a Broker slot, not your normal slots.' }));
   // Phase changes show in the list too, so you can see the next one coming.
   PHASES.forEach((p, i) => {
     if (!p.from) return;
@@ -179,7 +184,7 @@ function fillVoices() {
 function initAlertSettings() {
   const box = $('t-alerts');
   if (!box) return;
-  box.innerHTML = ALERT_GROUPS.map((g) => `<label><input type="checkbox" id="t-g-${g.id}" data-group="${g.id}" ${groupOn(g.id) ? 'checked' : ''}> ${esc(g.label)}</label>`).join('');
+  box.innerHTML = ALERT_GROUPS.filter((g) => g.id !== 'broker' || brokerLive()).map((g) => `<label><input type="checkbox" id="t-g-${g.id}" data-group="${g.id}" ${groupOn(g.id) ? 'checked' : ''}> ${esc(g.label)}</label>`).join('');
   box.addEventListener('change', (e) => {
     const g = e.target.dataset.group; if (!g) return;
     opts.muted = e.target.checked ? opts.muted.filter((x) => x !== g) : [...new Set([...opts.muted, g])];
@@ -213,7 +218,7 @@ function initAlertSettings() {
 }
 
 // ---------- render ----------
-const KIND = { phase: 'Phase', camp: 'Camp', souls: 'Souls', buff: 'Buff', obj: 'Objective', heal: 'Heal', info: 'Heads-up', tap: 'Respawn' };
+const KIND = { event: 'Event', phase: 'Phase', camp: 'Camp', souls: 'Souls', buff: 'Buff', obj: 'Objective', heal: 'Heal', info: 'Heads-up', tap: 'Respawn' };
 
 function render() {
   const now = clock();

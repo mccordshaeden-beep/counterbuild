@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Counterbuild · Patch notes</title>
+<meta name="theme-color" content="#10171a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="page-build page-patches">
+<header class="top">
+  <div class="brand">
+    <span class="mark" aria-hidden="true"></span>
+    <h1>Counterbuild</h1>
+  </div>
+  <nav class="pages" aria-label="Pages">
+    <a href="./">Build &amp; timer</a>
+    <a href="builds.html">My builds</a>
+    <a href="meta.html">Meta</a>
+    <a href="stats.html">My stats</a>
+    <a href="patches.html" aria-current="page">Patch notes</a>
+  </nav>
+</header>
+
+<main>
+<div class="view split-left patch-list-col">
+  <section class="panel" aria-labelledby="pl-h">
+    <div class="build-head">
+      <h2 id="pl-h">Updates</h2>
+      <button class="btn" type="button" id="pl-refresh">Check now</button>
+    </div>
+    <label class="sr" for="pl-search">Search patch notes</label>
+    <input id="pl-search" type="search" placeholder="Search a hero, item or word" autocomplete="off">
+    <p class="status" id="pl-status"></p>
+    <ol class="patch-list" id="pl-list"><li class="empty-note">Loading patch notes…</li></ol>
+  </section>
+</div>
+
+<article class="view split-right" aria-live="polite">
+  <section class="panel patch-view" id="pv">
+    <p class="empty-note">Pick an update on the left.</p>
+  </section>
+  <footer class="foot">
+    Patch notes are Valve's, mirrored by <a href="https://deadlock-api.com" target="_blank" rel="noopener">deadlock-api.com</a>. The app checks for new ones every 20 minutes while it's open and shows a banner on every page when Deadlock updates.
+  </footer>
+</article>
+</main>
+
+<script type="module" src="patches-page.js"></script>
+</body>
+</html>

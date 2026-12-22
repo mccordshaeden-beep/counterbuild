@@ -26,6 +26,7 @@
     <a href="builds.html">My builds</a>
     <a href="meta.html">Meta</a>
     <a href="stats.html">My stats</a>
+    <a href="patches.html">Patch notes</a>
   </nav>
   <div class="filters">
   <label class="rank">
@@ -84,6 +85,11 @@
     <p class="hint">Tap a tag on an enemy to switch it on or off. The build updates right away.</p>
     <div id="threat-list" class="threat-list"></div>
     <div id="threat-sum" class="threat-sum"></div>
+  </section>
+
+  <section class="panel broker" id="broker" aria-labelledby="broker-h" hidden>
+    <h2 id="broker-h">The Christmas Broker</h2>
+    <div id="broker-body"></div>
   </section>
 
   <section class="panel build" aria-labelledby="build-h">
@@ -183,5 +189,6 @@
 </main>
 
 <script type="module" src="app.js"></script>
+<script type="module" src="updates.js"></script>
 </body>
 </html>

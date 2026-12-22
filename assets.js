@@ -1,4 +1,5 @@
 // Heroes and shop items from the Deadlock data service, shared by every page.
+import { isEventItem } from './events.js';
 export const API = 'https://api.deadlock-api.com';
 const ASSETS = 'https://assets.deadlock-api.com';
 
@@ -91,10 +92,13 @@ export async function loadAssets() {
     .sort((a, b) => a.name.localeCompare(b.name));
 
   const items = new Map();
+  const eventItems = new Map(); // free Broker and corrupted items, kept out of normal builds
   for (const i of itemsRaw || []) {
     if (i.type && i.type !== 'upgrade') continue;
-    if (i.shopable === false || i.disabled) continue;
-    items.set(Number(i.id), {
+    if (i.disabled) continue;
+    const target = isEventItem(i) ? eventItems : (i.shopable === false ? null : items);
+    if (!target) continue;
+    target.set(Number(i.id), {
       id: Number(i.id), name: i.name, tier: Number(i.item_tier) || 0,
       slot: i.item_slot_type, cost: Number(i.cost) || 0,
       img: pickImg(i, ['shop_image_small_webp', 'shop_image_small', 'shop_image_webp', 'shop_image', 'image_webp', 'image']),
@@ -110,5 +114,5 @@ export async function loadAssets() {
       .filter((id) => id && id !== it.id && items.has(id));
     delete it.rawComponents;
   }
-  return { heroes, heroById: new Map(heroes.map((h) => [h.id, h])), items };
+  return { heroes, heroById: new Map(heroes.map((h) => [h.id, h])), items, eventItems };
 }
